@@ -34,7 +34,7 @@ git clone --depth 1 https://github.com/juanp4105/plantilla-lecciones-utpl utpl_p
 python3 utpl_plantilla/herramientas/utpl_repo.py -h
 ```
 
-Si la sesión no puede descargarlo, pida al docente que lo baje desde GitHub (Code › Download ZIP) y lo adjunte; descomprímalo como `utpl_plantilla/`. Requiere Python 3; Pillow y NumPy solo se usan para la foto.
+Si la sesión no puede descargarlo, use la copia que trae esta skill cuando se instala desde el paquete .zip: las carpetas `herramientas/` y `ejemplo/`, junto a este archivo. Cópielas a `utpl_plantilla/` en el directorio de trabajo. Si tampoco están, pida al docente que baje el repositorio desde GitHub (Code › Download ZIP) y lo adjunte; descomprímalo como `utpl_plantilla/`. Requiere Python 3; Pillow y NumPy solo se usan para la foto.
 
 El repositorio contiene `herramientas/utpl_repo.py` (la herramienta), `reproductor.css` (estilos de la lección), `utpl-logo.png`, `AppsScript_Registro.gs` (registro de ingresos para la puerta opcional) y `ejemplo/curso.json` (modelo de ficha). El reproductor de cada lección no está ahí: la herramienta adapta el que genera `a2-leccion-narrada` y le agrega los íconos de recursos, el regreso al índice y el logo.
 
