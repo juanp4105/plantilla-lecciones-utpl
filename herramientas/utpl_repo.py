@@ -254,12 +254,13 @@ JS_INDICE = r"""
 JS_CONTADOR = r"""
 (function () {
   /* Contador de visitas (servicio Abacus, sin cuenta). Una visita por sesión del navegador; si el servicio no responde, no se muestra. */
-  var API = 'https://abacus.jasoncameron.dev/', NS = '__ESPACIO__', KEY = '__CLAVE__', S = 'utpl_visita___CLAVE__';
+  var API = 'https://abacus.jasoncameron.dev/', NS = '__ESPACIO__', KEY = '__CLAVE__', S = 'utpl_visita___CLAVE__', DESFASE = __DESFASE__;
   var ya = false; try { ya = sessionStorage.getItem(S) === '1'; } catch (e) {}
   var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   if (ctl) setTimeout(function () { ctl.abort(); }, 6000);
   fetch(API + (ya ? 'get/' : 'hit/') + NS + '/' + KEY, ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || typeof d.value !== 'number') return;
+    d.value += DESFASE;
     try { sessionStorage.setItem(S, '1'); } catch (e) {}
     document.getElementById('visitas-num').innerHTML = String(d.value).padStart(5, '0').split('').map(function (c) { return '<span>' + c + '</span>'; }).join('');
     document.getElementById('visitas-sr').textContent = d.value + ' visitas';
@@ -443,7 +444,7 @@ def generar_indice(carpeta, C):
     scripts = '<script>%s</script>' % JS_INDICE
     if contador:
         cont = C.get('contador', {})
-        scripts += '<script>%s</script>' % JS_CONTADOR.replace('__ESPACIO__', cont.get('espacio') or 'utpl-lecciones').replace('__CLAVE__', cont.get('clave') or repo)
+        scripts += '<script>%s</script>' % JS_CONTADOR.replace('__ESPACIO__', cont.get('espacio') or 'utpl-lecciones').replace('__CLAVE__', cont.get('clave') or repo).replace('__DESFASE__', str(int(cont.get('desfase') or 0)))
     if puerta_activa:
         cfg = {'url': p.get('apps_script_url', ''), 'prefijo': p['prefijo'], 'primera': int(p.get('primera_semana', 1)),
                'docente': p.get('codigo_docente', ''), 'clave': p.get('clave_navegador') or ('utpl_codigo_' + repo)}
