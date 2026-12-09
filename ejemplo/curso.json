@@ -1,0 +1,62 @@
+{
+  "nivel": "tecnologia",
+  "facultad": "",
+  "carrera": "Tecnología Superior en Creación Audiovisual Digital",
+  "asignatura": "Técnicas Sonoras Digitales",
+  "periodo": "Octubre 2026 – febrero 2027",
+  "modalidad": "En línea",
+  "docente": {
+    "nombre": "Juan Pablo Arrobo Agila",
+    "titulo": "Ph.D.",
+    "correo": "",
+    "foto": ""
+  },
+  "repositorio": {
+    "organizacion": "",
+    "nombre": "utpl-tec-tecnicas-sonoras-digitales"
+  },
+  "presentacion": "Ocho clases, una por semana. Cada clase recorre la presentación diapositiva por diapositiva, con narración, subtítulos, comprobaciones rápidas y recursos enlazados.",
+  "contador": {
+    "activo": true
+  },
+  "puerta": {
+    "activa": false,
+    "prefijo": "TSD",
+    "apps_script_url": "",
+    "primera_semana": 1,
+    "codigo_docente": "TSD-PROFE"
+  },
+  "semanas": [
+    {
+      "n": 1,
+      "unidad": "Unidad 1 · Contextualización",
+      "titulo": "El sonido como lenguaje audiovisual",
+      "temas": [
+        "Historia y funciones del sonido",
+        "Micrófonos",
+        "Formatos de audio"
+      ],
+      "estado": "pendiente"
+    },
+    {
+      "n": 2,
+      "unidad": "Unidad 1 · Contextualización",
+      "titulo": "Propiedades del sonido, equipos y formatos de captura",
+      "temas": [
+        "Propiedades físicas del sonido",
+        "Cadena digital y formatos"
+      ],
+      "estado": "pendiente"
+    },
+    {
+      "n": 3,
+      "unidad": "Unidad 2 · Análisis",
+      "titulo": "Producción y edición de audio digital",
+      "temas": [
+        "Edición digital e IA",
+        "Flujo de trabajo"
+      ],
+      "estado": "pendiente"
+    }
+  ]
+}
