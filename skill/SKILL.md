@@ -119,6 +119,17 @@ Corrija todo error antes de publicar. Luego sirva la carpeta (`python3 -m http.s
 - En cada semana nueva cambian solo `index.html`, `curso.json` y la carpeta `semana-NN/`.
 - Compruebe la dirección pública desde un teléfono sin sesión iniciada.
 
+## Convertir un repositorio que ya está publicado
+
+Para pasar a la plantilla un repositorio de lecciones narradas que los estudiantes ya usan (por ejemplo, uno hecho antes con `a2-leccion-narrada`):
+
+1. Conecte el repositorio con permiso de escritura, clónelo y cree una marca de respaldo antes de tocar nada: `git tag antes-de-plantilla` y `git push origin antes-de-plantilla`.
+2. Arme `curso.json` con los datos del índice actual: títulos, unidades, temas y detalle de cada semana.
+3. **Conserve el nombre del repositorio** en `repositorio.nombre`. Cambiarlo rompe la dirección de GitHub Pages que ya tienen los estudiantes; el verificador solo lo avisa.
+4. Para no reiniciar lo que ya funciona: en `contador`, ponga `espacio` y `clave` con los del contador anterior, para que siga sumando. Si había puerta con código, ponga en `puerta` la misma `apps_script_url`, el mismo `prefijo` y `codigo_docente`, y en `clave_navegador` el nombre con que el índice anterior guardaba el código (por ejemplo `tsd_codigo`), para que nadie tenga que volver a escribirlo.
+5. `T crear curso.json --salida <clon> --foto foto.jpg` sobre el mismo clon, y luego `T semana <clon> --semana N --origen <clon>/semana-NN` para cada semana. La lección se adapta en su lugar, sin perder diapositivas, audio ni PDF.
+6. Corrija con `T estado` los detalles especiales de alguna semana, verifique, muestre el resultado al docente y solo entonces haga `git push`.
+
 ## Puerta con código individual (opcional, nivel experto)
 
 Viene desactivada (`"puerta": {"activa": false}`). Mide qué estudiantes entran a cada semana sin publicar datos personales.

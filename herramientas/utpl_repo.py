@@ -104,8 +104,10 @@ def validar(C):
     if not C.get('facultad'):
         av.append('sin facultad o escuela (campo opcional)')
     nom = C.get('repositorio', {}).get('nombre', '')
-    if not re.match(r'^utpl-(tec|grado|posgrado)-[a-z0-9-]+$', nom):
-        err.append('el nombre del repositorio no sigue la convención utpl-nivel-asignatura: ' + nom)
+    if not re.match(r'^[A-Za-z0-9._-]+$', nom):
+        err.append('nombre de repositorio no válido: ' + nom)
+    elif not re.match(r'^utpl-(tec|grado|posgrado)-[a-z0-9-]+$', nom):
+        av.append('el nombre del repositorio no sigue la convención utpl-nivel-asignatura (válido para repositorios que ya están publicados): ' + nom)
     if not C.get('repositorio', {}).get('organizacion'):
         av.append('organización de GitHub por definir: las direcciones públicas se completan cuando exista')
     S = C.get('semanas', [])
@@ -252,7 +254,7 @@ JS_INDICE = r"""
 JS_CONTADOR = r"""
 (function () {
   /* Contador de visitas (servicio Abacus, sin cuenta). Una visita por sesión del navegador; si el servicio no responde, no se muestra. */
-  var API = 'https://abacus.jasoncameron.dev/', NS = 'utpl-lecciones', KEY = '__CLAVE__', S = 'utpl_visita___CLAVE__';
+  var API = 'https://abacus.jasoncameron.dev/', NS = '__ESPACIO__', KEY = '__CLAVE__', S = 'utpl_visita___CLAVE__';
   var ya = false; try { ya = sessionStorage.getItem(S) === '1'; } catch (e) {}
   var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   if (ctl) setTimeout(function () { ctl.abort(); }, 6000);
@@ -440,10 +442,11 @@ def generar_indice(carpeta, C):
     repo = C['repositorio']['nombre']
     scripts = '<script>%s</script>' % JS_INDICE
     if contador:
-        scripts += '<script>%s</script>' % JS_CONTADOR.replace('__CLAVE__', repo)
+        cont = C.get('contador', {})
+        scripts += '<script>%s</script>' % JS_CONTADOR.replace('__ESPACIO__', cont.get('espacio') or 'utpl-lecciones').replace('__CLAVE__', cont.get('clave') or repo)
     if puerta_activa:
         cfg = {'url': p.get('apps_script_url', ''), 'prefijo': p['prefijo'], 'primera': int(p.get('primera_semana', 1)),
-               'docente': p.get('codigo_docente', ''), 'clave': 'utpl_codigo_' + repo}
+               'docente': p.get('codigo_docente', ''), 'clave': p.get('clave_navegador') or ('utpl_codigo_' + repo)}
         scripts += '<script>%s</script>' % JS_PUERTA.replace('__CFG__', json.dumps(cfg, ensure_ascii=False))
     presentacion = '<p class="presentacion">%s</p>' % e(C['presentacion']) if C.get('presentacion') else ''
     pie_org = ('Repositorio <b>%s/%s</b>' % (e(org), e(repo))) if org else ('Repositorio <b>%s</b>' % e(repo))
